@@ -43,7 +43,7 @@ const hideSelectorModal = () => {
   <VueFinalModal
     class="modal"
     v-model="visibleSelectorModal"
-    v-bind::click-to-close="true"
+    v-bind:click-to-close="true"
     v-bind:esc-to-close="true"
   >
     <SelectorModal

@@ -24,8 +24,8 @@ importers:
         specifier: ^0.6.1
         version: 0.6.1(@types/sortablejs@1.15.9)
       vue-final-modal:
-        specifier: ^4.5.6
-        version: 4.5.6(@vueuse/core@15.0.0(vue@3.5.48(typescript@6.0.3)))(@vueuse/integrations@15.1.0(async-validator@4.2.5)(focus-trap@8.2.6)(vue@3.5.48(typescript@6.0.3)))(focus-trap@8.2.6)(vue@3.5.48(typescript@6.0.3))
+        specifier: ^5.0.1
+        version: 5.0.1(@vueuse/core@15.0.0(vue@3.5.48(typescript@6.0.3)))(@vueuse/integrations@15.1.0(async-validator@4.2.5)(focus-trap@8.2.6)(vue@3.5.48(typescript@6.0.3)))(focus-trap@8.2.6)(vue-component-type-helpers@3.4.3)(vue@3.5.48(typescript@6.0.3))
     devDependencies:
       '@pinia/testing':
         specifier: ^2.0.3
@@ -336,6 +336,9 @@ packages:
   '@humanwhocodes/retry@0.4.3':
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
+
+  '@hunterliu/scroll-lock@0.0.10':
+    resolution: {integrity: sha512-yPfOpWsUEkgw3MHhu9m+8t3Z3ZsY4xelZ4bRZnJHavBdTg79R1jfEy/+XInolo4NApbwVQBUY6iUqPf/VkrYZQ==}
 
   '@isaacs/nonrecursive-glob-match@1.1.9':
     resolution: {integrity: sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA==}
@@ -2233,19 +2236,30 @@ packages:
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
 
-  vue-final-modal@4.5.6:
-    resolution: {integrity: sha512-IlqrOndI76vv9R0rHdDcZQUT1pjBg/Z7K7DSFW0EuQUMXxQWvU/KRuHaMk66WDMp6Kp7So0TsX3TR5oCDMbz2g==}
+  vue-final-modal@5.0.1:
+    resolution: {integrity: sha512-F2qGI3+VEKKOGpbMViMna9RS6iFjhL/n0rOQ47+3yKacmkbLb/E0wKwtT9EwVft1vBiPBIifJ3S4utO4gsuhBw==}
     peerDependencies:
+      '@nuxt/kit': '>=3.8.0'
       '@vueuse/core': '>=10.0.0'
       '@vueuse/integrations': '>=10.0.0'
       focus-trap: '>=7.2.0'
-      vue: '>=3.2.0'
+      vue: '>=3.3.0'
+    peerDependenciesMeta:
+      '@nuxt/kit':
+        optional: true
 
   vue-tsc@3.4.3:
     resolution: {integrity: sha512-R7/65dXGOWkfE66xu4QX64KI24GtfNKUvtd718vWNVIMuSl9pqXdbHhBWahsqxEx2TKVOhPxApvme3pVMJqStQ==}
     hasBin: true
     peerDependencies:
       typescript: '>=5.0.0'
+
+  vue-use-template@0.5.2:
+    resolution: {integrity: sha512-Cx2ctvPTZRW0x4nzmry5IklREqz9A+DSBP3/RMlAd9YRXn9yS7V//ncanav5ZxK/BNbZxe/+gcmtK+61bQzwJg==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      vue: '>=3.3.0'
+      vue-component-type-helpers: '>=2.1.6'
 
   vue@3.5.48:
     resolution: {integrity: sha512-gKZNTRN5XnjUZsCxzP8FmJPh2CjeyQhigwnmCFugna0DrXhPFm6MQJvq2VBaE5sFcargITTOkpExdhUXzn6SOQ==}
@@ -2594,6 +2608,8 @@ snapshots:
   '@humanwhocodes/module-importer@1.0.1': {}
 
   '@humanwhocodes/retry@0.4.3': {}
+
+  '@hunterliu/scroll-lock@0.0.10': {}
 
   '@isaacs/nonrecursive-glob-match@1.1.9': {}
 
@@ -4273,18 +4289,27 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vue-final-modal@4.5.6(@vueuse/core@15.0.0(vue@3.5.48(typescript@6.0.3)))(@vueuse/integrations@15.1.0(async-validator@4.2.5)(focus-trap@8.2.6)(vue@3.5.48(typescript@6.0.3)))(focus-trap@8.2.6)(vue@3.5.48(typescript@6.0.3)):
+  vue-final-modal@5.0.1(@vueuse/core@15.0.0(vue@3.5.48(typescript@6.0.3)))(@vueuse/integrations@15.1.0(async-validator@4.2.5)(focus-trap@8.2.6)(vue@3.5.48(typescript@6.0.3)))(focus-trap@8.2.6)(vue-component-type-helpers@3.4.3)(vue@3.5.48(typescript@6.0.3)):
     dependencies:
+      '@hunterliu/scroll-lock': 0.0.10
       '@vueuse/core': 15.0.0(vue@3.5.48(typescript@6.0.3))
       '@vueuse/integrations': 15.1.0(async-validator@4.2.5)(focus-trap@8.2.6)(vue@3.5.48(typescript@6.0.3))
       focus-trap: 8.2.6
       vue: 3.5.48(typescript@6.0.3)
+      vue-use-template: 0.5.2(vue-component-type-helpers@3.4.3)(vue@3.5.48(typescript@6.0.3))
+    transitivePeerDependencies:
+      - vue-component-type-helpers
 
   vue-tsc@3.4.3(typescript@6.0.3):
     dependencies:
       '@volar/typescript': 2.4.34(typescript@6.0.3)
       '@vue/language-core': 3.4.3
       typescript: 6.0.3
+
+  vue-use-template@0.5.2(vue-component-type-helpers@3.4.3)(vue@3.5.48(typescript@6.0.3)):
+    dependencies:
+      vue: 3.5.48(typescript@6.0.3)
+      vue-component-type-helpers: 3.4.3
 
   vue@3.5.48(typescript@6.0.3):
     dependencies:

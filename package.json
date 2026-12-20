@@ -33,7 +33,7 @@
     "random": "^5.5.1",
     "vue": "^3.5.48",
     "vue-draggable-plus": "^0.6.1",
-    "vue-final-modal": "^4.5.6"
+    "vue-final-modal": "^5.0.1"
   },
   "devDependencies": {
     "@pinia/testing": "^2.0.3",

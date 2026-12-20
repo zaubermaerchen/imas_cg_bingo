@@ -75,7 +75,7 @@ const isVisibleSettingModal = ref(false)
   <VueFinalModal
     class="modal"
     v-model="isVisibleResultModal"
-    v-bind::click-to-close="true"
+    v-bind:click-to-close="true"
     v-bind:esc-to-close="true"
   >
     <ResultModal
@@ -89,7 +89,7 @@ const isVisibleSettingModal = ref(false)
   <VueFinalModal
     class="modal"
     v-model="isVisibleSettingModal"
-    v-bind::click-to-close="true"
+    v-bind:click-to-close="true"
     v-bind:esc-to-close="true"
   >
     <SettingModal
