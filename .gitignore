@@ -30,5 +30,4 @@ coverage
 
 *.tsbuildinfo
 
-.vitest-attachments/
-**/__tests__/__screenshots__/
+.vitest/attachments/

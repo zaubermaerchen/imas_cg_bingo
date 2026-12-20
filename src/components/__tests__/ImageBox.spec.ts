@@ -7,9 +7,9 @@ import Card from '@/models/card.ts'
 import blankImageUrl from '@/assets/blank.jpg'
 
 describe('ImageBox', () => {
-  it('カードの内容が反映されているか', () => {
+  it('カードの内容が反映されているか', async () => {
     const card = new Card(1000101, '島村卯月', 0, 0, '0dabb79ff64691111a0abae2ffed01ce')
-    const screen = render(ImageBox, { props: { card } })
+    const screen = await render(ImageBox, { props: { card } })
     const image = screen.baseElement.querySelector('img')
     expect(image?.src).toBe('https://example.com/card/xs/0dabb79ff64691111a0abae2ffed01ce.jpg')
     expect(image?.alt).toBe('島村卯月')
@@ -17,8 +17,8 @@ describe('ImageBox', () => {
     expect(image?.height).toBe(100)
   })
 
-  it('カードがない場合はブランク画像が表示されるか', () => {
-    const screen = render(ImageBox)
+  it('カードがない場合はブランク画像が表示されるか', async () => {
+    const screen = await render(ImageBox)
     const image = screen.baseElement.querySelector('img')
     expect(image?.src).toBe(new URL(blankImageUrl, location.href).href)
     expect(image?.alt).toBe('blank')

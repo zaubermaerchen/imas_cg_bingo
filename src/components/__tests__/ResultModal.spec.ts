@@ -24,7 +24,7 @@ describe('ResultModal', async () => {
       undefined,
       card1,
     ]
-    const screen = render(ResultModal, { props: { cardList, row: 3, column: 3, size: 'xs' } })
+    const screen = await render(ResultModal, { props: { cardList, row: 3, column: 3, size: 'xs' } })
 
     // 画像が読み込まれるまで待機
     await vi.waitFor(() => expect(screen.getByAltText('generated image')).toBeVisible())
