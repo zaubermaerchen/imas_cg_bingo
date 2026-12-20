@@ -98,9 +98,18 @@ describe('drawCardListToCanvas', () => {
 })
 
 describe('fetchRandomCardList', () => {
+  const fixedRandom = (max: number, ...offsets: number[]) => {
+    const randomizer = new Random()
+    vi.spyOn(randomizer, 'int').mockImplementation((lower, upper) => {
+      expect([lower, upper]).toEqual([0, max])
+      return offsets.shift()!
+    })
+    return randomizer
+  }
+
   it('指定した枚数分のランダムなカードが取得できるか', async () => {
     const cardRepository = new FakeCardRepository()
-    const randomizer = new Random('test-seed')
+    const randomizer = fixedRandom(19, 13, 17, 1)
 
     const cardList = await fetchRandomCardList(cardRepository, randomizer, [], [], 3)
     expect(cardList.length).toBe(3)
@@ -110,7 +119,7 @@ describe('fetchRandomCardList', () => {
 
   it('属性を指定した場合、その属性のカードからランダムなカードが取得できるか', async () => {
     const cardRepository = new FakeCardRepository()
-    const randomizer = new Random('test-seed')
+    const randomizer = fixedRandom(7, 5, 7, 0)
 
     const cardList = await fetchRandomCardList(cardRepository, randomizer, [0], [], 3)
     expect(cardList.length).toBe(3)
@@ -120,7 +129,7 @@ describe('fetchRandomCardList', () => {
 
   it('レアリティを指定した場合、そのレアリティのカードからランダムなカードが取得できるか', async () => {
     const cardRepository = new FakeCardRepository()
-    const randomizer = new Random('test-seed')
+    const randomizer = fixedRandom(6, 4, 6, 0)
 
     const cardList = await fetchRandomCardList(cardRepository, randomizer, [], [1], 3)
     expect(cardList.length).toBe(3)
@@ -130,7 +139,7 @@ describe('fetchRandomCardList', () => {
 
   it('取得上限を変更した場合、正常に動作するか', async () => {
     const cardRepository = new FakeCardRepository()
-    const randomizer = new Random('test-seed')
+    const randomizer = fixedRandom(19, 13)
 
     const cardList = await fetchRandomCardList(cardRepository, randomizer, [], [], 1)
     expect(cardList.length).toBe(1)
